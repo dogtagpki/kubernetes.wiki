@@ -1,0 +1,22 @@
+* [https://www.dogtagpki.org/wiki/OpenShift_2 OpenShift 2]
+* [https://www.dogtagpki.org/wiki/OpenShift_3 OpenShift 3]
+* [https://www.dogtagpki.org/wiki/OpenShift_4 OpenShift 4]
+
+= Source Code =
+
+* https://github.com/openshift/origin
+
+= Community =
+
+* IRC: #openshift-dev
+
+= References =
+
+* [https://www.dogtagpki.org/wiki/AWS AWS]
+* [https://docs.openshift.com/online/dev_guide/migrating_applications/database_applications.html Migrating Database Applications]
+* [https://docs.openshift.com/online/dev_guide/migrating_applications/web_framework_applications.html Migrating Web Framework Applications]
+* [https://github.com/dogtagpki/pki/wiki/Using-PKI-ACME-Responder-with-openshift-acme Using PKI ACME Responder with openshift-acme]
+* [https://www.dogtagpki.org/wiki/OpenShift_cert-manager OpenShift cert-manager]
+* [https://www.dogtagpki.org/wiki/Kubernetes Kubernetes]
+* [https://www.dogtagpki.org/wiki/Minishift Minishift]
+* [https://www.openshift.com/blog/a-guide-to-openshift-and-uids A Guide to OpenShift and UIDs]
