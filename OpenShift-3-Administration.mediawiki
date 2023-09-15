@@ -1,0 +1,47 @@
+= Roles =
+
+To list roles:
+
+<pre>
+$ oc get roles
+</pre>
+
+To remove a role:
+
+<pre>
+$ oc delete roles/<name>
+</pre>
+
+= Role Bindings =
+
+To list role bindings for the current namespace:
+
+<pre>
+$ oc get rolebindings
+</pre>
+
+To remove a role binding:
+
+<pre>
+$ oc delete rolebindings/<name>
+</pre>
+
+To list cluster role bindings for all namespaces:
+
+<pre>
+$ oc get clusterrolebindings
+</pre>
+
+= Service Accounts =
+
+To list service accounts:
+
+<pre>
+$ oc get sa
+</pre>
+
+To remove a service account:
+
+<pre>
+$ oc delete sa/<name>
+</pre>
