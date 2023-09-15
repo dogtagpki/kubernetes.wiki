@@ -1,0 +1,376 @@
+= Installation =
+
+To install OpenShift client:
+
+<pre>
+$ dnf install origin-clients
+</pre>
+
+= Authentication =
+
+To get the client login command:
+
+# Login to OpenShift console (e.g. https://manage.openshift.com).
+# Click Open Web Console.
+# On the upper right of the page, click your name.
+# Click Copy Login Command.
+
+To authenticate with a token, paste the logging command to a terminal, then execute it:
+
+<pre>
+$ oc login <URL> --token=<hidden>
+</pre>
+
+Alternatively, to authenticate with username and password, remove the token from the login command, then execute it:
+
+<pre>
+$ oc login <URL>
+</pre>
+
+To verify the status, execute the following command:
+
+<pre>
+$ oc status
+</pre>
+
+= Projects =
+
+To list projects:
+
+<pre>
+$ oc projects
+</pre>
+
+To create a new project:
+
+<pre>
+$ oc new-project <name>
+</pre>
+
+To delete a project:
+
+<pre>
+$ oc delete project <name>
+</pre>
+
+= Secrets =
+
+To create secret:
+
+<pre>
+$ mkdir <dir>
+$ echo -n "<value>" > <dir>/<key>
+$ oc secrets new <name> <dir>
+</pre>
+
+Make sure the values do not contain EOL characters.
+
+= Storage =
+
+To list storage:
+
+<pre>
+$ oc get pvc
+</pre>
+
+To list mounted storage:
+
+<pre>
+$ oc volume dc --all
+</pre>
+
+To mount a storage:
+
+<pre>
+$ oc volume dc/<deployment> --add --name=<name> --type=persistentVolumeClaim --claim-name=<name> --mount-path=<path>
+</pre>
+
+To unmount a storage:
+
+<pre>
+$ oc volume dc/<deployment> --remove --name=<name>
+</pre>
+
+See also:
+
+* [https://docs.openshift.com/enterprise/3.1/dev_guide/persistent_volumes.html Using Persistent Volumes]
+* [https://docs.openshift.com/enterprise/3.0/dev_guide/volumes.html Managing Volumes]
+
+= Image Streams =
+
+To list application's image streams:
+
+<pre>
+$ oc get is
+</pre>
+
+To show image stream details:
+
+<pre>
+$ oc describe is/<name>
+</pre>
+
+To list OpenShift's image streams:
+
+<pre>
+$ oc get is -n openshift
+</pre>
+
+To pull PHP 5.6 container image to the local system for use with OpenShift:
+
+<pre>
+$ oc import-image my-rhscl/php-56-rhel7 --from=registry.access.redhat.com/rhscl/php-56-rhel7 --confirm
+</pre>
+
+See also:
+
+* [https://docs.openshift.com/container-platform/3.4/dev_guide/managing_images.html Managing Images]
+
+= Builds =
+
+To list build configurations:
+
+<pre>
+$ oc get bc
+</pre>
+
+To create a new build:
+
+<pre>
+$ oc start-build <name> --follow
+</pre>
+
+To list builds:
+
+<pre>
+$ oc get builds
+</pre>
+
+= Templates =
+
+To list OpenShift's application templates:
+
+<pre>
+$ oc get templates -n openshift
+</pre>
+
+To show template details:
+
+<pre>
+$ oc describe templates/<name> -n openshift
+</pre>
+
+To export a template:
+
+<pre>
+$ oc get templates/<name> -n openshift -o yaml > template.yaml
+</pre>
+
+= Application =
+
+To list available image streams/templates that can be used to create an application:
+
+<pre>
+$ oc new-app --list
+</pre>
+
+To create a new application with image stream:
+
+<pre>
+$ oc new-app <image stream>:<tag>~<git URL>#<branch>
+</pre>
+
+To list the environment variables:
+
+<pre>
+$ oc env dc/<name> --list
+</pre>
+
+= Deployments =
+
+To list deployment configurations:
+
+<pre>
+$ oc get dc
+</pre>
+
+To show deployment configuration details:
+
+<pre>
+$ oc describe dc/<name>
+</pre>
+
+To deploy the latest build:
+
+<pre>
+$ oc rollout latest <name>
+</pre>
+
+To configure the replica:
+
+<pre>
+$ oc scale dc <name> --replicas=<number of pods>
+</pre>
+
+= Pods =
+
+To list all pods:
+
+<pre>
+$ oc get pods
+</pre>
+
+To list pods for a particular deployment config:
+
+<pre>
+$ oc get pods -l deploymentconfig=<name>
+</pre>
+
+To show pod details:
+
+<pre>
+$ oc describe pods/<name>
+</pre>
+
+To delete a pod (a new one will be created automatically):
+
+<pre>
+$ oc delete pods/<name>
+</pre>
+
+See also:
+
+* [https://docs.openshift.com/container-platform/3.3/architecture/core_concepts/pods_and_services.html Pods and Services]
+* [https://docs.openshift.com/container-platform/3.3/dev_guide/getting_traffic_into_cluster.html Getting Traffic into the Cluster]
+
+= Services =
+
+To list services:
+
+<pre>
+$ oc get svc
+</pre>
+
+To create a service:
+
+<pre>
+$ oc expose dc/<deployment> --name=<name> --port=<port>
+</pre>
+
+To show service details:
+
+<pre>
+$ oc describe svc/<name>
+</pre>
+
+To delete a service:
+
+<pre>
+$ oc delete svc/<name>
+</pre>
+
+See also:
+
+* [https://docs.openshift.com/container-platform/3.3/architecture/core_concepts/pods_and_services.html Pods and Services]
+* [https://docs.openshift.com/container-platform/3.3/dev_guide/getting_traffic_into_cluster.html Getting Traffic into the Cluster]
+
+= Routes =
+
+To list routes:
+
+<pre>
+$ oc get routes
+</pre>
+
+To create a route:
+
+<pre>
+$ oc expose svc/<service> --name=<name> --hostname <hostname>
+</pre>
+
+To show route details:
+
+<pre>
+$ oc describe routes/<name>
+</pre>
+
+To delete route:
+
+<pre>
+$ oc delete routes/<name>
+</pre>
+
+See also:
+
+* [https://docs.openshift.com/container-platform/3.3/dev_guide/routes.html Routes]
+
+= SSL Certificate =
+
+See [[OpenShift 3 SSL]].
+
+= Remote Access =
+
+To start a remote shell:
+
+<pre>
+$ oc rsh <pod>
+</pre>
+
+= File Transfer =
+
+To upload a file into a pod:
+
+<pre>
+$ oc cp <source path> <pod>:<destination path>
+</pre>
+
+To upload a folder into a pod:
+
+<pre>
+$ oc rsync <source dir> <pod>:<destination dir> --no-perms
+</pre>
+
+To download a file/folder from a pod:
+
+<pre>
+$ oc rsync <pod>:<source file/folder> <destination dir> --no-perms
+</pre>
+
+See also:
+
+* [https://docs.openshift.org/latest/dev_guide/copy_files_to_container.html Copying Files to or from a Container]
+* [https://blog.openshift.com/transferring-files-in-and-out-of-containers-in-openshift-part-1-manually-copying-files/ Transferring Files In and Out of Containers in OpenShift]
+
+= Port Forwarding =
+
+To forward MySQL port:
+
+<pre>
+$ oc port-forward <mysql pod> 3306
+Forwarding from 127.0.0.1:3306 -> 3306
+Forwarding from [::1]:3306 -> 3306
+</pre>
+
+Connect with MySQL client as follows:
+
+<pre>
+$ mysql -h 127.0.0.1 -u root -p
+</pre>
+
+= Removing Application =
+
+To remove an application:
+
+<pre>
+$ oc delete routes/<name>
+$ oc delete svc/<name>
+$ oc delete is/<name>
+$ oc delete dc/<name>
+$ oc delete bc/<name>
+</pre>
+
+= See Also =
+
+* [https://www.dogtagpki.org/wiki/OpenShift_3 OpenShift 3]
+* [https://www.dogtagpki.org/wiki/OpenShift_3_Administration OpenShift 3 Administration]
+* [https://github.com/dogtagpki/kubernetes/wiki/OpenShift-3-Deploying-Application OpenShift 3 Deploying Application]
