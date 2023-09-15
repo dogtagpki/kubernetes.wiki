@@ -1,0 +1,78 @@
+= Prerequisites =
+
+<pre>
+$ dnf install origin-clients
+</pre>
+
+= Installing OpenShift Cluster =
+
+Download the CodeReady Containers:
+
+<pre>
+$ wget https://mirror.openshift.com/pub/openshift-v4/clients/crc/latest/crc-linux-amd64.tar.xz
+$ tar xvf crc-linux-amd64.tar.xz
+$ cd crc-linux-1.7.0-amd64
+$ ./crc setup
+</pre>
+
+Use the Pull Secret from  [https://cloud.redhat.com/openshift/install/crc/installer-provisioned this page].
+
+= Starting OpenShift Cluster =
+
+<pre>
+$ ./crc start
+</pre>
+
+= Authentication =
+
+To display access credentials:
+
+<pre>
+$ ./crc console --credentials
+</pre>
+
+To authenticate as developer:
+
+<pre>
+$ oc login -u developer -p developer https://api.crc.testing:6443
+</pre>
+
+To authenticate as kubeadmin:
+
+<pre>
+$ oc login -u kubeadmin -p <password> https://api.crc.testing:6443
+</pre>
+
+= Starting OpenShift Console =
+
+To display access credentials:
+
+<pre>
+$ ./crc console --credentials
+</pre>
+
+To start the console:
+
+<pre>
+$ ./crc console
+</pre>
+
+= Stopping OpenShift Cluster =
+
+<pre>
+$ ./crc stop
+</pre>
+
+= Removing OpenShift Cluster =
+
+<pre>
+$ ./crc delete
+</pre>
+
+= See Also =
+
+* [https://cloud.redhat.com/openshift/install/crc/installer-provisioned Install on Laptop: Red Hat CodeReady Containers]
+* [https://github.com/code-ready/crc CodeReady Containers]
+* [https://code-ready.github.io/crc/ CodeReady Containers - Getting Started Guide]
+* [https://github.com/dogtagpki/kubernetes/wiki/cert-manager cert-manager]
+* [https://minikube.sigs.k8s.io/docs/tasks/accessing-host-resources/ Accessing host resources]
