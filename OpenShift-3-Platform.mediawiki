@@ -1,0 +1,40 @@
+= PKI =
+
+== OpenShift Platform PKI ==
+
+This PKI is dedicated to managing the platform components’ certificates.
+
+* /etc/origin/master/ca-bundle.crt
+* /etc/origin/master/ca.crt
+* /etc/origin/master/ca.key
+* /etc/origin/master/ca.serial.txt
+
+== Etcd PKI ==
+
+This PKI is used by Etcd cluster:
+
+* /etc/etcd/ca/ca.crt
+* /etc/etcd/ca/ca.key
+
+== Aggregator Proxy PKI ==
+
+This PKI is dedicated to managing certificates for extension api servers.
+
+* /etc/origin/master/frontproxy-ca.crt
+* /etc/origin/master/frontproxy-ca.key
+* /etc/origin/master/frontproxy-ca.serial.txt
+
+== Application-level PKI ==
+
+This PKI is used by OpenShift applications:
+
+* /etc/origin/master/service-signer.crt
+* /etc/origin/master/service-signer.key
+
+= See Also =
+
+* [https://www.dogtagpki.org/wiki/OpenShift_3 OpenShift 3]
+* [https://blog.openshift.com/considerations-on-openshift-pkis-and-certificates/ Considerations on OpenShift PKIs and Certificates]
+* [https://www.dogtagpki.org/wiki/EasyRSA EasyRSA]
+* [https://www.dogtagpki.org/wiki/Etcd etcd]
+* [https://vocon-it.com/2018/09/25/how-to-install-openshift-on-fedora-a-quick-installation-guide/ How to Install OpenShift on Fedora – a Quick Installation Guide]
