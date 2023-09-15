@@ -1,0 +1,32 @@
+= Installation =
+
+* [[OpenShift 4 Installation on Libvirt]]
+* [[OpenShift 4 CodeReady Containers]]
+
+= Ingress =
+
+<pre>
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: spring-petclinic
+spec:
+  rules:
+  - host: petclinic.192.168.99.100.nip.io
+    http:
+     paths:
+     - path: /
+       backend:
+        serviceName: spring-petclinic
+        servicePort: 8080
+</pre>
+
+= See Also =
+
+* [https://try.openshift.com/ try.openshift.com]
+* [https://github.com/openshift/installer openshift/installer]
+* [https://blog.openshift.com/openshift-4-install-experience/ OpenShift 4: Install Experience]
+* [https://www.dogtagpki.org/wiki/Terraform Terraform]
+* [https://blog.openshift.com/kubernetes-ingress-vs-openshift-route/ Kubernetes Ingress vs OpenShift Route]
+* [https://docs.openshift.com/container-platform/4.3/networking/configuring_ingress_cluster_traffic/configuring-ingress-cluster-traffic-ingress-controller.html Configuring ingress cluster traffic using an Ingress Controller]
+* [https://che.openshift.io Eclipse Che]
