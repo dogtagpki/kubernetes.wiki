@@ -1,6 +1,7 @@
 * [[OpenShift 3 Client]]
 * [[OpenShift 3 Platform]]
 * [[OpenShift 3 Cluster]]
+* [[OpenShift 3 Administration]]
 
 = References =
 
