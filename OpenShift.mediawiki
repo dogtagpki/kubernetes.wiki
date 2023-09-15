@@ -1,6 +1,6 @@
-* [https://www.dogtagpki.org/wiki/OpenShift_2 OpenShift 2]
+* [[OpenShift 4]]
 * [[OpenShift 3]]
-* [https://www.dogtagpki.org/wiki/OpenShift_4 OpenShift 4]
+* [https://www.dogtagpki.org/wiki/OpenShift_2 OpenShift 2]
 
 = Source Code =
 
