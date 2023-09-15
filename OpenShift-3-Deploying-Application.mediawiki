@@ -1,0 +1,52 @@
+= Golang Hello Universe =
+
+To deploy gohellouniverse:
+
+<pre>
+$ oc create -fhttps://raw.githubusercontent.com/tnozicka/gohellouniverse/master/deploy/{deployment,service}.yaml
+$ oc expose svc/gohellouniverse
+</pre>
+
+Open http://gohellouniverse-myproject.<IP address>.nip.io.
+
+To enable TLS (see [https://github.com/dogtagpki/pki/wiki/Using-PKI-ACME-Responder-with-openshift-acme Using PKI ACME Responder with openshift-acme]
+):
+
+<pre>
+$ oc patch route gohellouniverse -p '{"metadata":{"annotations":{"kubernetes.io/tls-acme":"true"}}}'
+</pre>
+
+To undeploy gohellouniverse:
+
+<pre>
+$ oc delete routes/gohellouniverse
+$ oc delete svc/gohellouniverse
+$ oc delete deployment.apps/gohellouniverse
+</pre>
+
+= Node.js Example =
+
+To deploy nodejs-ex:
+
+<pre>
+$ oc new-app https://github.com/sclorg/nodejs-ex -l name=myapp
+$ oc expose svc/nodejs-ex
+</pre>
+
+Open http://nodejs-ex-myproject.<IP address>.nip.io.
+
+To undeploy nodejs-ex:
+
+<pre>
+$ oc delete routes/nodejs-ex
+$ oc delete svc/nodejs-ex
+$ oc delete dc/nodejs-ex
+$ oc delete is/nodejs-ex
+$ oc delete bc/nodejs-ex
+</pre>
+
+= See Also =
+
+* [https://www.dogtagpki.org/wiki/OpenShift_3 OpenShift 3]
+* [https://www.dogtagpki.org/wiki/OpenShift_3_Client OpenShift 3 Client]
+* [[Minishift]]
