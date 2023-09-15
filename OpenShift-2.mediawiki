@@ -1,0 +1,73 @@
+= Installing OpenShift Client =
+
+Install [https://developers.openshift.com/managing-your-applications/client-tools.html OpenShift client]:
+
+<pre>
+$ dnf install rubygem-rhc
+</pre>
+
+Setup the client:
+
+<pre>
+$ rhc setup
+</pre>
+
+= Listing Applications =
+
+To list all applications:
+
+<pre>
+$ rhc apps
+</pre>
+
+= Configuration =
+
+To list environment variables:
+
+<pre>
+$ rhc env list -a <application> -n <domain>
+</pre>
+
+To set environment variable:
+
+<pre>
+$ rhc env set <name>=<value> -a <application> -n <domain>
+</pre>
+
+The HTTPD configuration is located at ${HOME}php/configuration/etc/conf.d.
+
+= Starting/Stopping an Application =
+
+To start an application:
+
+<pre>
+$ rhc app start <application> -n <domain>
+</pre>
+
+To stop an application:
+
+<pre>
+$ rhc app stop <application> -n <domain>
+</pre>
+
+= Accessing an Application =
+
+<pre>
+$ rhc ssh <application> -n <domain>
+</pre>
+
+= Checking Disk Usage =
+
+<pre>
+$ rhc app show <application> -n <domain> --gears quota
+</pre>
+
+= References =
+
+* [https://developers.openshift.com/managing-your-applications/remote-connection.html Remote Connection (SSH)]
+* [https://developers.openshift.com/managing-your-applications/backing-up-applications.html Application Backup and Restore]
+* [https://developers.openshift.com/managing-your-applications/background-jobs.html Background Jobs (Cron Overview)]
+* [https://github.com/openshift/origin-server/blob/master/documentation/oo_cartridge_guide.adoc OpenShift Origin Cartridge Guide]
+* [https://www.dogtagpki.org/wiki/Google_Drive Google Drive]
+* [https://github.com/dogtagpki/pki/wiki/MediaWiki MediaWiki]
+* [https://github.com/dogtagpki/pki/wiki/MySQL MySQL]
