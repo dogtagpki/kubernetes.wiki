@@ -1,0 +1,15 @@
+* [[OpenShift 3 Client]]
+* [[OpenShift 3 Platform]]
+* [[OpenShift 3 Cluster]]
+
+= References =
+
+* [[Minishift]]
+* [https://www.dogtagpki.org/wiki/S2I S2I]
+* [https://www.dogtagpki.org/wiki/Docker Docker]
+* [https://github.com/dogtagpki/pki/wiki/MySQL MySQL]
+* [https://www.dogtagpki.org/wiki/YAML YAML]
+* [https://docs.openshift.com/enterprise/3.2/using_images/db_images/mysql.html OpenShift 3: MySQL]
+* [https://access.redhat.com/containers/?tab=overview&platform=docker#/registry.access.redhat.com/rhscl/php-56-rhel7 PHP 5.6 Image for RHEL]
+* [https://hub.docker.com/r/centos/php-56-centos7/ PHP 5.6 Image for CentOS]
+* [https://blog.openshift.com/installing-openshift-3-7-1-30-minutes Installing OpenShift 3.7.1 in Under 30 Minutes]
