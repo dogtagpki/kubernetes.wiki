@@ -1,5 +1,9 @@
 = Prerequisites =
 
+* RAM: 10 GB
+
+= Installing OpenShift Clients =
+
 ----
 $ dnf install origin-clients
 ----
