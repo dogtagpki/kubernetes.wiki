@@ -27,6 +27,22 @@ Use the Pull Secret from  link:https://cloud.redhat.com/openshift/install/crc/in
 $ ./crc start
 ----
 
+= Setting Up SSH Tunnel =
+
+To access CRC remotely, configure `/etc/hosts` as follows:
+
+----
+127.0.0.1 localhost localhost.localdomain localhost4 api.crc.testing canary-openshift-ingress-canary.apps-crc.testing console-openshift-console.apps-crc.testing default-route-openshift-image-registry.apps-crc.testing downloads-openshift-console.apps-crc.testing oauth-openshift.apps-crc.testing
+----
+
+then start SSH tunnel:
+
+----
+$ sudo ssh -N -L 443:<CRC IP>:443 -i ~/.ssh/id_rsa <username>@<hostname>
+----
+
+The console can be accessed at https://console-openshift-console.apps-crc.testing.
+
 = Authentication =
 
 To display access credentials:
