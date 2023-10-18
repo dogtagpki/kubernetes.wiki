@@ -3,12 +3,6 @@
 * RAM: 16 GB
 * Disk: 50 GB
 
-= Installing OpenShift Clients =
-
-----
-$ dnf install origin-clients
-----
-
 = Installing OpenShift Cluster =
 
 link:https://console.redhat.com/openshift/create/local[Download] the CodeReady Containers:
@@ -29,16 +23,50 @@ $ ./crc start
 ----
 
 When asked, provide the Pull Secret from the link:https://console.redhat.com/openshift/create/local[Download] page.
+Once it's done, it will display the following information:
 
-= Accessing OpenShift Console =
+----
+The server is accessible via web console at:
+  https://console-openshift-console.apps-crc.testing
 
-To access OpenShift Console remotely, configure `/etc/hosts` on the client as follows:
+Log in as administrator:
+  Username: kubeadmin
+  Password: <password>
+
+Log in as user:
+  Username: developer
+  Password: developer
+
+Use the 'oc' command line interface:
+  $ eval $(crc oc-env)
+  $ oc login -u developer https://api.crc.testing:6443
+----
+
+If needed, the credentials can be displayed with the following command:
+
+----
+$ ./crc console --credentials
+To login as a regular user, run 'oc login -u developer -p developer https://api.crc.testing:6443'.
+To login as an admin, run 'oc login -u kubeadmin -p <password> https://api.crc.testing:6443'
+----
+
+= Installing OpenShift Clients =
+
+----
+$ dnf install origin-clients
+----
+
+= Configuring Client =
+
+Configure `/etc/hosts` on the client as follows:
 
 ----
 <Server IP> api.crc.testing canary-openshift-ingress-canary.apps-crc.testing console-openshift-console.apps-crc.testing default-route-openshift-image-registry.apps-crc.testing downloads-openshift-console.apps-crc.testing oauth-openshift.apps-crc.testing
 ----
 
-Then create `/etc/systemd/system/openshift-console.service` on the server with the following content:
+= Accessing OpenShift Console =
+
+Create `/etc/systemd/system/openshift-console.service` on the server with the following content:
 
 ----
 [Unit]
@@ -57,15 +85,32 @@ Then start the service as follows:
 $ sudo systemctl start openshift-console
 ----
 
-The console can be accessed at https://console-openshift-console.apps-crc.testing.
+The Console can be accessed at https://console-openshift-console.apps-crc.testing.
+
+= Accessing OpenShift API =
+
+Create `/etc/systemd/system/openshift-api.service` on the server with the following content:
+
+----
+[Unit]
+Description=OpenShift API
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:6443,fork TCP:<CRC IP>:6443
+
+[Install]
+WantedBy=multi-user.target
+----
+
+Then start the service as follows:
+
+----
+$ sudo systemctl start openshift-api
+----
+
+The API can be accessed at https://api.crc.testing:6443.
 
 = Authentication =
-
-To display access credentials:
-
-----
-$ ./crc console --credentials
-----
 
 To authenticate as developer:
 
