@@ -19,13 +19,15 @@ $ cd crc-linux-1.7.0-amd64
 $ ./crc setup
 ----
 
-Use the Pull Secret from  link:https://cloud.redhat.com/openshift/install/crc/installer-provisioned[this page].
-
 = Starting OpenShift Cluster =
+
+Start the CodeReady Containers with the following command:
 
 ----
 $ ./crc start
 ----
+
+When asked, provide the Pull Secret from the link:https://console.redhat.com/openshift/create/local[Download] page.
 
 = Setting Up SSH Tunnel =
 
