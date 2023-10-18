@@ -1,6 +1,7 @@
 = Prerequisites =
 
-* RAM: 10 GB
+* RAM: 16 GB
+* Disk: 50 GB
 
 = Installing OpenShift Clients =
 
@@ -15,7 +16,7 @@ link:https://console.redhat.com/openshift/create/local[Download] the CodeReady C
 ----
 $ wget https://mirror.openshift.com/pub/openshift-v4/clients/crc/latest/crc-linux-amd64.tar.xz
 $ tar xvf crc-linux-amd64.tar.xz
-$ cd crc-linux-1.7.0-amd64
+$ cd crc-linux-2.27.0-amd64
 $ ./crc setup
 ----
 
@@ -29,18 +30,31 @@ $ ./crc start
 
 When asked, provide the Pull Secret from the link:https://console.redhat.com/openshift/create/local[Download] page.
 
-= Setting Up SSH Tunnel =
+= Accessing OpenShift Console =
 
-To access CRC remotely, configure `/etc/hosts` as follows:
-
-----
-127.0.0.1 localhost localhost.localdomain localhost4 api.crc.testing canary-openshift-ingress-canary.apps-crc.testing console-openshift-console.apps-crc.testing default-route-openshift-image-registry.apps-crc.testing downloads-openshift-console.apps-crc.testing oauth-openshift.apps-crc.testing
-----
-
-then start SSH tunnel:
+To access OpenShift Console remotely, configure `/etc/hosts` on the client as follows:
 
 ----
-$ sudo ssh -N -L 443:<CRC IP>:443 -i ~/.ssh/id_rsa <username>@<hostname>
+<Server IP> api.crc.testing canary-openshift-ingress-canary.apps-crc.testing console-openshift-console.apps-crc.testing default-route-openshift-image-registry.apps-crc.testing downloads-openshift-console.apps-crc.testing oauth-openshift.apps-crc.testing
+----
+
+Then create `/etc/systemd/system/openshift-console.service` on the server with the following content:
+
+----
+[Unit]
+Description=OpenShift Console
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:443,fork TCP:<CRC IP>:443
+
+[Install]
+WantedBy=multi-user.target
+----
+
+Then start the service as follows:
+
+----
+$ sudo systemctl start openshift-console
 ----
 
 The console can be accessed at https://console-openshift-console.apps-crc.testing.
